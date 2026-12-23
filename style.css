@@ -41,3 +41,10 @@ body{padding:64px 16px 24px;box-sizing:border-box}
 #shop.open #swrap{grid-template-rows:1fr;visibility:visible}
 #swrap>div{overflow:hidden;min-height:0}
 #items button svg,#items button img{display:block;width:64px;height:40px;object-fit:contain;margin:0 auto 4px}
+#modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#0008;z-index:10}
+#modal[hidden]{display:none}
+#box{width:min(100%,300px);background:var(--bg);color:var(--fg);border:2px solid #f25b45;border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pic,#ask{grid-column:1/-1;margin:0}
+#pic svg,#pic img{display:block;width:120px;height:80px;object-fit:contain;margin:0 auto}
+#box button{font:700 16px system-ui;border:0;border-radius:12px;padding:12px;cursor:pointer;background:var(--sh);color:inherit}
+#box #yes{background:#f25b45;color:#1a0e0b}

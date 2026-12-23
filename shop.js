@@ -47,6 +47,25 @@ function look() {
   $('phones').innerHTML = d.worn.phones ? find(d.worn.phones)[5] : '';
 }
 
+function confirmBuy(i, b) {
+  const [id, slot, price, ru, en] = i, r = lang === 'ru';
+  $('pic').innerHTML = b.firstElementChild.outerHTML;
+  $('ask').textContent = r ? `Купить «${ru}» за ${price} очков?` : `Buy “${en}” for ${price} points?`;
+  $('yes').textContent = r ? 'Купить' : 'Buy';
+  $('no').textContent = r ? 'Отмена' : 'Cancel';
+  $('yes').onclick = () => {
+    closeBuy();
+    if (has(i) || n - d.spent < price) return;
+    d.spent += price; d.own.push(id); d.worn[slot] = id;
+    keep(); look(); render();
+  };
+  $('modal').hidden = false; $('no').focus();
+}
+const closeBuy = () => { $('modal').hidden = true; };
+$('no').onclick = closeBuy;
+$('modal').onclick = e => { if (e.target === $('modal')) closeBuy(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBuy(); });
+
 function render() {
   const t = L[lang], money = n - d.spent;
   $('stitle').textContent = t[0];
@@ -64,7 +83,7 @@ function render() {
     b.className = on ? 'on' : '';
     b.disabled = !has(i) && money < price;
     b.onclick = () => {
-      if (!has(i)) { d.spent += price; d.own.push(id); d.worn[slot] = id; }
+      if (!has(i)) return confirmBuy(i, b);
       else d.worn[slot] = on && (slot === 'hat' || slot === 'phones') ? null : id;
       keep(); look(); render();
     };
