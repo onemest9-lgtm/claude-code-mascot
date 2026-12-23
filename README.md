@@ -1,14 +1,24 @@
 # Claude Code mascot
 
-кликер с маскодом клод кода
+Нажимайте на человечка: он сжимается и разжимается. Есть достижения и два языка (RU/EN).
+Click the buddy to squish it. Achievements and two languages (RU/EN).
 
-## Лицензия и дисклеймер
+## Запуск
+Откройте `index.html` в браузере.
 
-Исходный код этого проекта (HTML, CSS, JavaScript) распространяется под лицензией [MIT](./LICENSE).
+## GitHub Pages
+1. Создайте репозиторий на github.com.
+2. Add file → Upload files: перетащите содержимое этой папки.
+3. Settings → Pages → Deploy from a branch → main, / (root) → Save.
 
-Это неофициальный фанатский проект, созданный в развлекательных и учебных целях. Он не связан с компанией Anthropic и не одобрен ею.
+## Онлайн-рекорды (Supabase, бесплатно)
+1. supabase.com → New project.
+2. SQL Editor → вставьте весь `supabase.sql` → Run.
+3. Скопируйте Project URL и Publishable key (кнопка Connect или Settings → API Keys).
+4. Вставьте их в `config.js`. Secret key вставлять НЕЛЬЗЯ.
+5. Загрузите файлы на GitHub.
 
-Лицензия MIT распространяется **только на исходный код** и не включает названия `Claude`, `Claude Code`, логотипы, а также образ и графику маскота Clawd — права на них принадлежат их законным правообладателям.
+Бесплатный проект Supabase ставится на паузу после недели без активности, его можно включить снова в панели.
 
-
-бусти : https://boosty.to/1mmst1bosty/donate
+Фанатский проект, не связан с Anthropic. Персонаж принадлежит Anthropic.
+Unofficial fan project, not affiliated with Anthropic.
