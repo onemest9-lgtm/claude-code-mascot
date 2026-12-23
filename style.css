@@ -1,0 +1,27 @@
+:root{--bg:#fdf3ea;--fg:#3a2a24;--sh:#0002}
+@media(prefers-color-scheme:dark){:root{--bg:#211a18;--fg:#f6e7dc;--sh:#0008}}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--bg);color:var(--fg);font:18px system-ui,sans-serif;text-align:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
+body{padding:64px 16px 24px;box-sizing:border-box}
+#lang{position:fixed;top:14px;right:14px;border:2px solid currentColor;border-radius:20px;background:var(--bg);color:inherit;font:600 15px system-ui;padding:6px 14px;cursor:pointer}
+#ach{width:min(100%,360px);text-align:left}
+#ach h2{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between}
+#ach ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#ach li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--sh);opacity:.5;font-size:15px}
+#ach li.on{opacity:1;background:#f25b4540}
+#ach li svg{width:28px;height:28px;flex:none}
+#ach li.on svg{color:#f25b45}
+#toggle{width:100%;display:flex;gap:10px;align-items:center;border:0;border-radius:12px;background:var(--sh);color:inherit;font:700 18px system-ui;padding:12px;cursor:pointer}
+#ap{margin-left:auto}
+#chev{width:9px;height:9px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .3s}
+#ach.open #chev{transform:rotate(225deg)}
+#wrap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s,visibility .35s}
+#ach.open #wrap{grid-template-rows:1fr;visibility:visible}
+#wrap>div{overflow:hidden;min-height:0}
+#list{padding-top:8px!important}
+#ach li small{display:block;font-size:13px}
+#toast{position:fixed;top:14px;left:14px;right:90px;max-width:340px;background:#f25b45;color:#1a0e0b;border-radius:12px;padding:8px 12px;font-weight:600;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.show{opacity:1}
+#pet{border:0;background:none;padding:40px 20px 0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#pet img{display:block;width:min(70vw,320px);image-rendering:pixelated;transform-origin:50% 100%;pointer-events:none}
+#shadow{width:min(50vw,230px);height:18px;border-radius:50%;background:var(--sh);margin-top:-18px}
+#count{font-size:48px;font-weight:700;font-variant-numeric:tabular-nums}
