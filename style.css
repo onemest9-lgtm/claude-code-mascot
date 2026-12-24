@@ -48,3 +48,13 @@ body{padding:64px 16px 24px;box-sizing:border-box}
 #pic svg,#pic img{display:block;width:120px;height:80px;object-fit:contain;margin:0 auto}
 #box button{font:700 16px system-ui;border:0;border-radius:12px;padding:12px;cursor:pointer;background:var(--sh);color:inherit}
 #box #yes{background:#f25b45;color:#1a0e0b}
+#donate{display:block;margin-top:14px;padding:14px;border-radius:12px;background:#f25b45;color:#1a0e0b;font-weight:700;font-size:16px;text-decoration:none}
+.over{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#0006;z-index:10}
+.over[hidden]{display:none}
+.over>div{width:min(100%,300px);max-height:100%;overflow:auto;background:var(--bg);border:2px solid #f25b45;border-radius:16px;padding:16px;display:grid;gap:12px}
+.over p{margin:0;font-weight:700}
+#swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#swatches button{height:44px;border:2px solid var(--fg);border-radius:10px;cursor:pointer}
+.over label{display:flex;justify-content:space-between;align-items:center}
+#pick{width:80px;height:40px}
+#pok{font:700 16px system-ui;border:0;border-radius:12px;padding:12px;background:#f25b45;color:#1a0e0b;cursor:pointer}

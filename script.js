@@ -8,10 +8,25 @@ const icon=k=>`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="
 const A=[
 ['first',c=>c>=1,['Первый клик','Нажми 1 раз'],['First click','Click once']],
 ['ten',c=>c>=10,['Разминка','10 нажатий'],['Warm-up','10 clicks']],
-['fast',()=>fast.length>=7,['Молния','7 нажатий за 2 секунды'],['Lightning','7 clicks in 2 seconds']],
+['fast',()=>fast.filter(t=>Date.now()-t<2000).length>=7,['Молния','7 нажатий за 2 секунды'],['Lightning','7 clicks in 2 seconds']],
 ['fifty',c=>c>=50,['Разогрелся','50 нажатий'],['On fire','50 clicks']],
 ['hundred',c=>c>=100,['Мастер сжатия','100 нажатий'],['Squish master','100 clicks']],
-['k',c=>c>=1000,['Легенда','1000 нажатий'],['Legend','1000 clicks']]];
+['k',c=>c>=1000,['Легенда','1000 нажатий'],['Legend','1000 clicks']],
+['k250',c=>c>=250,['Упорный','250 нажатий'],['Persistent','250 clicks'],'fifty'],
+['k500',c=>c>=500,['Железный палец','500 нажатий'],['Iron finger','500 clicks'],'hundred'],
+['k5000',c=>c>=5000,['Титан','5000 нажатий'],['Titan','5000 clicks'],'k'],
+['k10000',c=>c>=10000,['Бог кликов','10000 нажатий'],['Click god','10000 clicks'],'k'],
+['turbo',()=>fast.length>=25,['Турбо','25 нажатий за 5 секунд'],['Turbo','25 clicks in 5 seconds'],'fast'],
+['buy',()=>own().length>=1,['Покупатель','Купи 1 предмет'],['Shopper','Buy 1 item'],'first'],
+['buy5',()=>own().length>=5,['Коллекционер','Купи 5 предметов'],['Collector','Buy 5 items'],'ten'],
+['buy15',()=>own().length>=15,['Богач','Купи 15 предметов'],['Tycoon','Buy 15 items'],'k'],
+['paint',()=>own().includes('custom'),['Художник','Открой свой цвет'],['Artist','Unlock custom color'],'fast']];
+function own(){return (window.shopState||{}).own||[]}
+function check(){
+const fresh=A.filter(a=>!got.has(a[0])&&a[1](n));if(!fresh.length)return;
+fresh.forEach(a=>got.add(a[0]));
+$('toast').textContent=T[lang].new+fresh.map(a=>text(a)[0]).join(', ');$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2500);
+save();draw()}
 const $=i=>document.getElementById(i),text=a=>a[lang==='ru'?2:3];
 function save(){try{localStorage.setItem('pet',JSON.stringify({n,lang,got:[...got],open}))}catch(e){}}
 function draw(){
@@ -19,7 +34,7 @@ $('ach').classList.toggle('open',open);$('toggle').setAttribute('aria-expanded',
 document.documentElement.lang=lang;document.title=T[lang].page;pet.setAttribute('aria-label',T[lang].btn);
 $('lang').textContent=lang==='ru'?'EN':'RU';out.textContent=n;
 $('at').textContent=T[lang].title;$('ap').textContent=got.size+' / '+A.length;
-$('list').innerHTML=A.map(a=>`<li class="${got.has(a[0])?'on':''}">${icon(got.has(a[0])?a[0]:'lock')}<div>${text(a)[0]}<small>${text(a)[1]}</small></div></li>`).join('');
+$('list').innerHTML=A.map(a=>`<li class="${got.has(a[0])?'on':''}">${icon(got.has(a[0])?a[4]||a[0]:'lock')}<div>${text(a)[0]}<small>${text(a)[1]}</small></div></li>`).join('');
 }
 $('toggle').addEventListener('click',()=>{open=!open;save();draw()});
 $('lang').addEventListener('click',()=>{lang=lang==='ru'?'en':'ru';$('toast').classList.remove('show');save();draw()});
@@ -33,10 +48,8 @@ o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.35);
 }catch(e){}}
 pet.addEventListener('click',()=>{
 n++;boing();
-const now=Date.now();fast=fast.filter(t=>now-t<2000);fast.push(now);
-const fresh=A.filter(a=>!got.has(a[0])&&a[1](n));fresh.forEach(a=>got.add(a[0]));
-if(fresh.length){$('toast').textContent=T[lang].new+fresh.map(a=>text(a)[0]).join(', ');$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2500)}
-save();draw();
+const now=Date.now();fast=fast.filter(t=>now-t<5000);fast.push(now);
+save();draw();check();
 const s=(x,y)=>({transform:`scale(${x},${y})`});
 const opt={duration:600,easing:'ease-out'};
 img.getAnimations().forEach(a=>a.cancel());sh.getAnimations().forEach(a=>a.cancel());
