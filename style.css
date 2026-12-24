@@ -2,7 +2,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#211a18;--fg:#f6e7dc;--sh:#0008}}
 body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--bg);color:var(--fg);font:18px system-ui,sans-serif;text-align:center;user-select:none;-webkit-user-select:none;overflow-x:hidden}
 body{padding:64px 16px 24px;box-sizing:border-box}
-#lang{position:fixed;top:14px;right:14px;border:2px solid currentColor;border-radius:20px;background:var(--bg);color:inherit;font:600 15px system-ui;padding:6px 14px;cursor:pointer}
+#lang{position:fixed;top:14px;right:14px;border:2px solid currentColor;border-radius:20px;background:var(--sh);color:inherit;font:600 15px system-ui;padding:6px 14px;cursor:pointer}
 #ach{width:min(100%,360px);text-align:left}
 #ach h2{font-size:18px;margin:0 0 8px;display:flex;justify-content:space-between}
 #ach ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -48,13 +48,29 @@ body{padding:64px 16px 24px;box-sizing:border-box}
 #pic svg,#pic img{display:block;width:120px;height:80px;object-fit:contain;margin:0 auto}
 #box button{font:700 16px system-ui;border:0;border-radius:12px;padding:12px;cursor:pointer;background:var(--sh);color:inherit}
 #box #yes{background:#f25b45;color:#1a0e0b}
-#donate{display:block;margin-top:14px;padding:14px;border-radius:12px;background:#f25b45;color:#1a0e0b;font-weight:700;font-size:16px;text-decoration:none}
-.over{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:#0006;z-index:10}
-.over[hidden]{display:none}
-.over>div{width:min(100%,300px);max-height:100%;overflow:auto;background:var(--bg);border:2px solid #f25b45;border-radius:16px;padding:16px;display:grid;gap:12px}
-.over p{margin:0;font-weight:700}
-#swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-#swatches button{height:44px;border:2px solid var(--fg);border-radius:10px;cursor:pointer}
-.over label{display:flex;justify-content:space-between;align-items:center}
-#pick{width:80px;height:40px}
-#pok{font:700 16px system-ui;border:0;border-radius:12px;padding:12px;background:#f25b45;color:#1a0e0b;cursor:pointer}
+#gear{position:fixed;top:12px;left:12px;width:40px;height:40px;padding:7px;border:0;border-radius:12px;background:var(--sh);color:inherit;cursor:pointer}
+#me{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;overflow-wrap:anywhere;max-width:300px}
+#ava{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.modal{position:fixed;inset:0;display:flex;padding:16px;background:#0008;z-index:11;overflow:auto}
+.panel{margin:auto;width:min(100%,320px);background:var(--bg);color:var(--fg);border:2px solid #f25b45;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.panel h3{margin:0}
+.panel input,.panel textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;font:inherit}
+.panel input[type=color]{height:44px}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.sw button{aspect-ratio:1;border:2px solid #8886;border-radius:10px;cursor:pointer}
+.panel .ok,#donate{display:block;text-align:center;font:700 16px system-ui;border:0;border-radius:12px;padding:12px;background:#f25b45;color:#1a0e0b;text-decoration:none;cursor:pointer}
+#donate{margin-top:14px}
+/* прокрутка до самого низа */
+html{overflow-y:auto}
+body{justify-content:flex-start;height:auto;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+/* стили кнопок */
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.styles button{font:600 14px system-ui;padding:10px;border:2px solid transparent;border-radius:12px;background:#8883;color:inherit;cursor:pointer}
+.styles button[aria-pressed=true]{outline:3px solid #f25b45}
+.styles [data-btn=pill],body[data-btn=pill] :is(#items button,#stoggle,#toggle,#box button,#gear,#lang,.file,.ok,#donate){border-radius:999px}
+.styles [data-btn=square],body[data-btn=square] :is(#items button,#stoggle,#toggle,#box button,#gear,#lang,.file,.ok,#donate){border-radius:0}
+.styles [data-btn=pixel],body[data-btn=pixel] :is(#items button,#stoggle,#toggle,#box button,#gear,#lang,.file,.ok,#donate){border-radius:0;box-shadow:4px 4px 0 #f25b45;font-family:monospace}
+.styles [data-btn=line],body[data-btn=line] :is(#items button,#stoggle,#toggle,#box button,#gear,#lang,.file){background:transparent;border:2px solid currentColor}
+.file{display:block;text-align:center;font:600 15px system-ui;padding:12px;border:2px solid transparent;border-radius:12px;background:#8883;cursor:pointer}
+.panel .file input{position:absolute;width:1px;height:1px;opacity:0}
+.file:focus-within{outline:3px solid #f25b45}

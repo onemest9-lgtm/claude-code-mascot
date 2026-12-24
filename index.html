@@ -5,6 +5,9 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css"></head><body>
 <button id="lang"></button>
+<button id="gear" aria-label="Настройки"><svg viewBox="-12 -12 24 24" aria-hidden="true"><g fill="currentColor"><path id="t" d="M-2.5-11h5v5h-5z"/><use href="#t" transform="rotate(45)"/><use href="#t" transform="rotate(90)"/><use href="#t" transform="rotate(135)"/><use href="#t" transform="rotate(180)"/><use href="#t" transform="rotate(225)"/><use href="#t" transform="rotate(270)"/><use href="#t" transform="rotate(315)"/></g><circle r="5.5" fill="none" stroke="currentColor" stroke-width="5"/></svg></button>
+<div id="me"><img id="ava" alt="" hidden><b id="nick"></b><small id="bio"></small></div>
+<svg width="0" height="0" style="position:absolute"><filter id="tint" color-interpolation-filters="sRGB"><feColorMatrix id="matrix" type="matrix"/></filter></svg>
 <div id="toast" role="status"></div>
 <button id="pet" aria-label="Сжать Тяпу"><svg id="hero" viewBox="0 0 200 200" aria-hidden="true">
 <image id="body" href="pet.png" x="10" y="70" width="180" height="120" style="image-rendering:pixelated"/>
@@ -12,9 +15,8 @@
 <div id="shadow"></div>
 <div id="count" aria-live="polite">0</div>
 <section id="ach"><button id="toggle" aria-expanded="false" aria-controls="wrap"><span id="at"></span><span id="ap"></span><i id="chev"></i></button><div id="wrap"><div><ul id="list"></ul></div></div></section>
-<section id="shop"><button id="stoggle" aria-expanded="true" aria-controls="swrap"><svg id="bag" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h-4zM2 1h1v2h-1zM5 1h1v2h-1zM0 3h8v5h-8z"/></svg><span id="stitle"></span><i class="chev"></i></button><div id="swrap"><div><p id="money"></p><div id="items"></div><a id="donate" href="https://boosty.to/1mmst1bosty" target="_blank" rel="noopener"></a></div></div></section>
+<section id="shop"><button id="stoggle" aria-expanded="true" aria-controls="swrap"><svg id="bag" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 0h4v1h-4zM2 1h1v2h-1zM5 1h1v2h-1zM0 3h8v5h-8z"/></svg><span id="stitle"></span><i class="chev"></i></button><div id="swrap"><div><p id="money"></p><div id="items"></div></div></div></section>
 <div id="modal" hidden><div id="box" role="dialog" aria-modal="true" aria-labelledby="ask"><div id="pic"></div><p id="ask"></p><button id="yes"></button><button id="no"></button></div></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tint" color-interpolation-filters="sRGB"><feColorMatrix id="matrix" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
-<div id="pal" class="over" hidden><div role="dialog" aria-modal="true" aria-labelledby="ptitle"><p id="ptitle"></p><div id="swatches"></div><label><span id="pown"></span><input type="color" id="pick"></label><button id="pok"></button></div></div>
 <script src="script.js"></script>
-<script src="shop.js"></script></body></html>
+<script src="shop.js"></script>
+<script src="settings.js"></script></body></html>
