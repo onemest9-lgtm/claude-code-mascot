@@ -74,3 +74,4 @@ body{justify-content:flex-start;height:auto;padding-bottom:calc(120px + env(safe
 .file{display:block;text-align:center;font:600 15px system-ui;padding:12px;border:2px solid transparent;border-radius:12px;background:#8883;cursor:pointer}
 .panel .file input{position:absolute;width:1px;height:1px;opacity:0}
 .file:focus-within{outline:3px solid #f25b45}
+.fx{position:fixed;pointer-events:none;font-size:28px;z-index:5}
